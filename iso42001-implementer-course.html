@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO/IEC 42001 Lead Implementer — Exam Course | HCX AI Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0E7C84;
+    --teal-deep:#0A4A50;
+    --teal-bright:#149AA4;
+    --ink:#13201E;
+    --ink-soft:#506261;
+    --paper:#F5F8F8;
+    --surface:#FFFFFF;
+    --tint:#E3F0EF;
+    --tint-strong:#CFE6E4;
+    --line:#DBE6E4;
+    --amber:#B5731A;
+    --amber-tint:#FBF0DD;
+    --rose:#A8443C;
+    --rose-tint:#F8E7E5;
+    --radius:14px;
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .clause{font-family:'IBM Plex Mono',monospace;font-weight:500;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--teal-deep);
+    color:#EAF5F4;
+    border-bottom:3px solid var(--teal);
+  }
+  .topbar-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:13px;}
+  .brand-mark{
+    width:40px;height:40px;border-radius:10px;
+    background:linear-gradient(135deg,var(--teal-bright),var(--teal));
+    display:grid;place-items:center;
+    font-family:'Fraunces',serif;font-weight:700;font-size:21px;color:#fff;
+    box-shadow:0 2px 10px rgba(20,154,164,.4);
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:.2px;color:#fff;}
+  .brand-url{font-size:12px;color:#9FCBC8;letter-spacing:.4px;font-family:'IBM Plex Mono',monospace;}
+  .topbar-meta{font-size:12.5px;color:#A9D2CF;text-align:right;letter-spacing:.3px;}
+  .topbar-meta strong{color:#fff;font-weight:600;}
+
+  /* ---------- Course header ---------- */
+  .course-head{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:40px 28px 24px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;font-weight:500;letter-spacing:2.5px;
+    text-transform:uppercase;color:var(--teal);
+    margin-bottom:14px;
+  }
+  .course-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(30px,5vw,48px);
+    line-height:1.08;
+    margin:0 0 16px;
+    letter-spacing:-.5px;
+    max-width:18ch;
+  }
+  .course-sub{
+    font-size:17px;color:var(--ink-soft);max-width:62ch;margin:0;
+  }
+  .stat-row{display:flex;gap:34px;flex-wrap:wrap;margin-top:26px;}
+  .stat{display:flex;flex-direction:column;}
+  .stat-num{font-family:'Fraunces',serif;font-weight:600;font-size:26px;color:var(--teal-deep);}
+  .stat-lab{font-size:12.5px;color:var(--ink-soft);letter-spacing:.3px;}
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:var(--maxw);
+    margin:18px auto 60px;
+    padding:0 28px;
+    display:grid;
+    grid-template-columns:288px 1fr;
+    gap:30px;
+    align-items:start;
+  }
+
+  /* ---------- Chapter rail (tabs) ---------- */
+  .rail{
+    position:sticky;top:18px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:10px;
+    max-height:calc(100vh - 36px);
+    overflow-y:auto;
+  }
+  .rail-title{
+    font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--ink-soft);padding:10px 12px 8px;
+  }
+  .tab{
+    display:flex;align-items:flex-start;gap:12px;width:100%;
+    border:none;background:none;text-align:left;cursor:pointer;
+    padding:11px 12px;border-radius:10px;color:var(--ink);
+    font-family:inherit;font-size:14px;line-height:1.35;
+    transition:background .15s ease,color .15s ease;
+  }
+  .tab:hover{background:var(--paper);}
+  .tab .num{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    color:var(--teal);min-width:24px;padding-top:1px;
+  }
+  .tab .lab{font-weight:500;}
+  .tab .cl{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);margin-top:3px;}
+  .tab[aria-selected="true"]{
+    background:var(--teal);color:#fff;box-shadow:0 3px 12px rgba(14,124,132,.28);
+  }
+  .tab[aria-selected="true"] .num,
+  .tab[aria-selected="true"] .cl{color:#CFEDEA;}
+  .tab:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px;}
+
+  /* ---------- Content panel ---------- */
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:42px 48px 50px;
+    min-height:60vh;
+  }
+  .panel[hidden]{display:none;}
+  .panel-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;
+  }
+  .panel h2{
+    font-family:'Fraunces',serif;font-weight:600;font-size:32px;line-height:1.12;
+    margin:0 0 8px;letter-spacing:-.4px;
+  }
+  .panel .lede{font-size:16.5px;color:var(--ink-soft);margin:0 0 8px;max-width:64ch;}
+  .divider{height:1px;background:var(--line);border:none;margin:30px 0;}
+
+  .panel h3{
+    font-family:'Fraunces',serif;font-weight:600;font-size:22px;
+    margin:34px 0 12px;letter-spacing:-.2px;
+    display:flex;align-items:baseline;gap:12px;
+  }
+  .panel h3 .h3num{
+    font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;
+    color:var(--teal);
+  }
+  .panel h4{font-size:15px;font-weight:700;margin:22px 0 6px;color:var(--teal-deep);}
+  .panel p{margin:0 0 14px;}
+  .panel ul,.panel ol{margin:0 0 16px;padding-left:22px;}
+  .panel li{margin-bottom:7px;}
+  .panel strong{color:var(--ink);font-weight:600;}
+  .term{font-weight:600;color:var(--teal-deep);}
+
+  /* definition cards */
+  .defgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0;}
+  .defcard{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:16px 18px;}
+  .defcard .dt{font-weight:600;color:var(--teal-deep);font-size:14.5px;margin-bottom:4px;}
+  .defcard .dd{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+
+  /* callouts */
+  .callout{
+    border-radius:12px;padding:18px 20px 18px 22px;margin:22px 0;
+    border-left:4px solid var(--teal);background:var(--tint);
+  }
+  .callout .ctitle{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;
+    letter-spacing:1.4px;text-transform:uppercase;margin-bottom:7px;color:var(--teal-deep);
+    display:flex;align-items:center;gap:8px;
+  }
+  .callout p{margin:0;font-size:14.5px;}
+  .callout.exam{background:var(--amber-tint);border-left-color:var(--amber);}
+  .callout.exam .ctitle{color:var(--amber);}
+  .callout.pitfall{background:var(--rose-tint);border-left-color:var(--rose);}
+  .callout.pitfall .ctitle{color:var(--rose);}
+
+  /* clause map table */
+  .clausetable{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+  .clausetable th,.clausetable td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .clausetable th{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);font-weight:600;}
+  .clausetable td:first-child{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-weight:600;white-space:nowrap;width:78px;}
+  .clausetable tr:hover td{background:var(--paper);}
+
+  /* PDCA pills */
+  .pdca{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px;}
+  .pdca .p{flex:1;min-width:150px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:14px 16px;}
+  .pdca .p .pl{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal);font-weight:600;letter-spacing:1px;}
+  .pdca .p .pt{font-weight:600;margin:3px 0 4px;}
+  .pdca .p .pd{font-size:13px;color:var(--ink-soft);line-height:1.45;}
+
+  /* quiz */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-top:14px;}
+  .quiz h3{margin-top:0;}
+  .q{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+  .q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .q .qq{font-weight:600;margin-bottom:6px;}
+  .q ul{list-style:upper-alpha;margin:6px 0 12px;}
+  .reveal{
+    background:var(--teal);color:#fff;border:none;border-radius:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.5px;
+    padding:7px 14px;cursor:pointer;transition:background .15s ease;
+  }
+  .reveal:hover{background:var(--teal-deep);}
+  .reveal:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px;}
+  .answer{display:none;margin-top:12px;padding:14px 16px;background:var(--tint);border-radius:10px;font-size:14px;border-left:3px solid var(--teal);}
+  .answer.show{display:block;}
+  .answer .ak{font-weight:700;color:var(--teal-deep);}
+
+  /* outline-only modules */
+  .obj{background:var(--tint);border-radius:12px;padding:18px 22px;margin:18px 0;}
+  .obj .ot{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal-deep);margin-bottom:8px;}
+  .obj ul{margin:0;padding-left:20px;}
+  .topiclist{columns:2;column-gap:34px;}
+  .topiclist li{break-inside:avoid;}
+  .pending{
+    margin-top:26px;padding:16px 20px;border:1px dashed var(--line);border-radius:12px;
+    font-size:14px;color:var(--ink-soft);background:var(--paper);
+  }
+  .pending strong{color:var(--teal-deep);}
+
+  footer{
+    max-width:var(--maxw);margin:0 auto;padding:26px 28px 50px;
+    color:var(--ink-soft);font-size:12.5px;border-top:1px solid var(--line);
+  }
+  footer .fl{font-family:'IBM Plex Mono',monospace;color:var(--teal);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;}
+    .rail{position:static;max-height:none;display:flex;gap:8px;overflow-x:auto;padding:8px;}
+    .rail-title{display:none;}
+    .tab{flex:0 0 auto;width:auto;flex-direction:column;gap:4px;min-width:118px;padding:10px 12px;}
+    .tab .cl{margin-top:0;}
+    .panel{padding:30px 24px 38px;}
+    .topiclist{columns:1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">H</div>
+      <div class="brand-text">
+        <span class="brand-name">HCX AI Research</span>
+        <span class="brand-url">hcxairesearch.org</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      Certification Prep Series · <strong>AI Governance Track</strong><br>
+      Aligned to ISO/IEC 42001:2023
+    </div>
+  </div>
+</div>
+
+<header class="course-head">
+  <div class="eyebrow">Lead Implementer · Exam Course</div>
+  <h1 class="course-title">Implementing an AI Management System to ISO/IEC 42001</h1>
+  <p class="course-sub">A 12-module path from AI fundamentals to certification-audit readiness — written to map directly onto the Lead Implementer exam domains, so each module builds the knowledge a question can test.</p>
+  <div class="stat-row">
+    <div class="stat"><span class="stat-num">12</span><span class="stat-lab">Modules</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-lab">Exam domains covered</span></div>
+    <div class="stat"><span class="stat-num">4&ndash;10</span><span class="stat-lab">Standard clauses</span></div>
+    <div class="stat"><span class="stat-num">2023</span><span class="stat-lab">Edition</span></div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ===== CHAPTER RAIL / TABS ===== -->
+  <nav class="rail" role="tablist" aria-label="Course modules">
+    <div class="rail-title">Modules</div>
+    <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">
+      <span class="num">01</span><span><span class="lab">Foundations of AI &amp; AI Management Systems</span><span class="cl">Domain 1</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">
+      <span class="num">02</span><span><span class="lab">ISO/IEC 42001 &amp; the AI Standards Ecosystem</span><span class="cl">Clauses 1&ndash;3</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">
+      <span class="num">03</span><span><span class="lab">Initiating the AIMS Implementation</span><span class="cl">Project setup</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false">
+      <span class="num">04</span><span><span class="lab">Context of the Organization</span><span class="cl">Clause 4</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false">
+      <span class="num">05</span><span><span class="lab">Leadership &amp; AI Policy</span><span class="cl">Clause 5</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false">
+      <span class="num">06</span><span><span class="lab">Planning: Risk &amp; AI System Impact Assessment</span><span class="cl">Clause 6</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false">
+      <span class="num">07</span><span><span class="lab">Support: Resources, Competence, Documentation</span><span class="cl">Clause 7</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-8" aria-controls="panel-8" aria-selected="false">
+      <span class="num">08</span><span><span class="lab">Operation &amp; Annex A Controls</span><span class="cl">Clause 8 · Annex A</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-9" aria-controls="panel-9" aria-selected="false">
+      <span class="num">09</span><span><span class="lab">Performance Evaluation</span><span class="cl">Clause 9</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-10" aria-controls="panel-10" aria-selected="false">
+      <span class="num">10</span><span><span class="lab">Improvement</span><span class="cl">Clause 10</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-11" aria-controls="panel-11" aria-selected="false">
+      <span class="num">11</span><span><span class="lab">Preparing for the Certification Audit</span><span class="cl">Stage 1 &amp; 2</span></span>
+    </button>
+    <button class="tab" role="tab" id="tab-12" aria-controls="panel-12" aria-selected="false">
+      <span class="num">12</span><span><span class="lab">Exam Strategy &amp; Final Review</span><span class="cl">Revision</span></span>
+    </button>
+  </nav>
+
+  <!-- ===== CONTENT PANELS ===== -->
+  <main>
+
+  <!-- ===================== MODULE 1 (FULL) ===================== -->
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+    <div class="panel-eyebrow">Module 01 · Exam Domain 1 — Fundamental Principles &amp; Concepts</div>
+    <h2>Foundations of AI &amp; AI Management Systems</h2>
+    <p class="lede">Before you can implement an AIMS, you need the vocabulary the standard assumes. This module covers what AI is, why it needs dedicated governance, how management systems are built, and where ISO/IEC 42001 sits in the wider standards family. Almost every "definition" or "concept" question on the exam draws from here.</p>
+
+    <div class="callout exam">
+      <div class="ctitle">◆ How this module is examined</div>
+      <p>Domain&nbsp;1 questions are mostly recall and recognition: matching a term to its definition, identifying which standard does what, or spotting the correct characteristic of trustworthy AI. Know the <span class="term">22989 vocabulary</span>, the <span class="term">Harmonized Structure</span>, and the <span class="term">SC&nbsp;42 standards map</span> cold — they are the cheapest marks on the paper.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.1</span> What is Artificial Intelligence?</h3>
+    <p>ISO/IEC&nbsp;22989 — the terminology standard — defines an <span class="term">AI system</span> as an engineered system that generates outputs such as <strong>predictions, recommendations or decisions</strong> for a given set of human-defined objectives. The key idea for the exam: an AI system is <em>engineered</em> and <em>goal-directed</em>, and its outputs influence the environment it operates in.</p>
+
+    <div class="defgrid">
+      <div class="defcard"><div class="dt">AI system</div><div class="dd">Engineered system that produces predictions, recommendations or decisions for defined objectives.</div></div>
+      <div class="defcard"><div class="dt">Machine learning (ML)</div><div class="dd">Process by which a system learns patterns from data rather than from explicitly programmed rules.</div></div>
+      <div class="defcard"><div class="dt">Model</div><div class="dd">The learned representation produced by training, used to make inferences on new data.</div></div>
+      <div class="defcard"><div class="dt">Training data</div><div class="dd">Data used to fit a model; its quality and representativeness directly drive AI risk.</div></div>
+      <div class="defcard"><div class="dt">Autonomy</div><div class="dd">Degree to which a system acts without human intervention. Distinct from automation.</div></div>
+      <div class="defcard"><div class="dt">Inference</div><div class="dd">Using a trained model to generate an output from new input.</div></div>
+    </div>
+
+    <h4>Ways AI is categorised</h4>
+    <ul>
+      <li><strong>By breadth:</strong> narrow AI (task-specific) vs general AI (broad, human-level — still theoretical).</li>
+      <li><strong>By learning paradigm:</strong> supervised, unsupervised, and reinforcement learning.</li>
+      <li><strong>By approach:</strong> symbolic (rule/logic-based) vs connectionist (neural-network/ML-based).</li>
+      <li><strong>Generative AI / large language models</strong> — a connectionist sub-class producing novel content; the source of much current governance attention.</li>
+    </ul>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.2</span> Why AI Needs Its Own Management System</h3>
+    <p>AI carries characteristics that traditional IT or quality controls were never designed to handle. The exam expects you to link these <strong>properties</strong> to the <strong>risks</strong> they create.</p>
+
+    <h4>Properties that generate novel risk</h4>
+    <ul>
+      <li><strong>Data dependency</strong> — behaviour is shaped by data, so data bias becomes system bias.</li>
+      <li><strong>Opacity</strong> — many models are "black boxes" whose reasoning is hard to explain.</li>
+      <li><strong>Drift &amp; continuous learning</strong> — performance can degrade as the world changes.</li>
+      <li><strong>Autonomy &amp; scale</strong> — decisions are made quickly, at volume, often without a human in the loop.</li>
+      <li><strong>Emergent behaviour</strong> — outputs can surprise even the developers.</li>
+    </ul>
+
+    <h4>AI-specific risk categories</h4>
+    <ul>
+      <li><strong>Bias &amp; unfairness</strong> — discriminatory or skewed outcomes.</li>
+      <li><strong>Lack of transparency / explainability</strong> — affected people can't understand or contest decisions.</li>
+      <li><strong>Security threats unique to AI</strong> — data poisoning, adversarial / evasion attacks, prompt injection, model theft and inversion.</li>
+      <li><strong>Safety &amp; reliability</strong> — physical or operational harm from incorrect outputs.</li>
+      <li><strong>Privacy</strong> — re-identification, memorisation of personal data, inference of sensitive attributes.</li>
+      <li><strong>Accountability gaps</strong> — unclear responsibility when an autonomous system causes harm.</li>
+      <li><strong>Societal &amp; environmental impact</strong> — effects on groups, and the energy cost of large models.</li>
+    </ul>
+
+    <h4>Characteristics of trustworthy / responsible AI</h4>
+    <p>A recurring exam set. Trustworthy AI is commonly described through: <span class="term">fairness, transparency, explainability, accountability, robustness, reliability, safety, privacy, security,</span> and <span class="term">human oversight</span>.</p>
+
+    <div class="callout pitfall">
+      <div class="ctitle">▲ Common trap</div>
+      <p>Don't confuse <strong>transparency</strong> (disclosing that AI is used and how it works) with <strong>explainability</strong> (being able to articulate <em>why</em> a specific output was produced). Exam distractors swap these two.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.3</span> Management Systems &amp; the Harmonized Structure</h3>
+    <p>A <span class="term">management system</span> is a set of interrelated elements — policies, objectives, and processes — an organisation uses to achieve a defined purpose. ISO management-system standards share a common skeleton called the <span class="term">Harmonized Structure</span> (formerly Annex&nbsp;SL / "High-Level Structure"). This is why ISO/IEC 42001 integrates cleanly with ISO/IEC 27001 or ISO 9001.</p>
+
+    <table class="clausetable">
+      <thead><tr><th>Clause</th><th>Title</th><th>What it requires</th></tr></thead>
+      <tbody>
+        <tr><td>1&ndash;3</td><td>Scope, references, terms</td><td>Non-auditable front matter; sets boundaries and vocabulary.</td></tr>
+        <tr><td>4</td><td>Context</td><td>Internal/external issues, interested parties, AIMS scope, the system itself.</td></tr>
+        <tr><td>5</td><td>Leadership</td><td>Top-management commitment, AI policy, roles &amp; responsibilities.</td></tr>
+        <tr><td>6</td><td>Planning</td><td>Risk &amp; opportunity, AI risk assessment, AI system impact assessment, objectives.</td></tr>
+        <tr><td>7</td><td>Support</td><td>Resources, competence, awareness, communication, documented information.</td></tr>
+        <tr><td>8</td><td>Operation</td><td>Operational planning &amp; control; carrying out the assessments and controls.</td></tr>
+        <tr><td>9</td><td>Performance evaluation</td><td>Monitoring, measurement, internal audit, management review.</td></tr>
+        <tr><td>10</td><td>Improvement</td><td>Nonconformity, corrective action, continual improvement.</td></tr>
+      </tbody>
+    </table>
+
+    <h4>The PDCA cycle</h4>
+    <p>The Harmonized Structure embeds <span class="term">Plan-Do-Check-Act</span>. Map it to the clauses:</p>
+    <div class="pdca">
+      <div class="p"><div class="pl">PLAN</div><div class="pt">Clauses 4–7</div><div class="pd">Establish context, leadership, objectives and support.</div></div>
+      <div class="p"><div class="pl">DO</div><div class="pt">Clause 8</div><div class="pd">Operate the AIMS — run the processes and controls.</div></div>
+      <div class="p"><div class="pl">CHECK</div><div class="pt">Clause 9</div><div class="pd">Monitor, audit and review performance.</div></div>
+      <div class="p"><div class="pl">ACT</div><div class="pt">Clause 10</div><div class="pd">Correct nonconformities and improve continually.</div></div>
+    </div>
+    <p><strong>Risk-based thinking</strong> and the <strong>process approach</strong> underpin the whole structure: you direct effort where risk is greatest, and you manage activities as interacting processes rather than isolated tasks.</p>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.4</span> What is an AIMS?</h3>
+    <p>An <span class="term">AI management system (AIMS)</span> is the set of interrelated elements an organisation uses to establish AI policies and objectives, and the processes to achieve those objectives, in the context of the responsible development and use of AI systems. It is <strong>organisation-wide governance</strong>, not a single technical control.</p>
+    <h4>Why organisations adopt one</h4>
+    <ul>
+      <li>Demonstrable, systematic management of AI risk.</li>
+      <li>Alignment with emerging regulation (e.g. the EU AI Act) and stakeholder expectations.</li>
+      <li>Trust and assurance for customers, regulators and the public.</li>
+      <li>A repeatable, auditable basis for responsible AI across the AI lifecycle.</li>
+    </ul>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.5</span> ISO/IEC 42001 Overview</h3>
+    <p>ISO/IEC 42001:2023 is the <strong>world's first certifiable AI management system standard</strong>, published in <strong>December 2023</strong> and developed by <span class="term">ISO/IEC JTC 1/SC 42</span>, the joint subcommittee responsible for AI standardisation.</p>
+    <h4>Document structure</h4>
+    <ul>
+      <li><strong>Clauses 4–10</strong> — the auditable Harmonized Structure requirements.</li>
+      <li><strong>Annex A</strong> — a reference set of AI-specific controls and objectives.</li>
+      <li><strong>Annex B</strong> — implementation guidance for the Annex A controls.</li>
+      <li><strong>Annex C</strong> — potential AI-related organisational objectives and risk sources.</li>
+      <li><strong>Annex D</strong> — using the AIMS across domains and sectors / alongside other standards.</li>
+    </ul>
+    <div class="callout exam">
+      <div class="ctitle">◆ Exam anchor</div>
+      <p>Two facts the exam loves: ISO/IEC 42001 is <strong>certifiable</strong> (organisations certify against it; individuals hold <em>implementer/auditor</em> credentials), and its distinctive requirement beyond a generic MS standard is the <strong>AI system impact assessment</strong> — the assessment of consequences for individuals, groups and society, covered in Module 6.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.6</span> The SC 42 Standards Ecosystem</h3>
+    <p>ISO/IEC 42001 doesn't stand alone — it sits among supporting standards you must be able to identify by purpose.</p>
+    <table class="clausetable">
+      <thead><tr><th>Standard</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>22989</td><td>AI concepts and <strong>terminology</strong> — the shared vocabulary.</td></tr>
+        <tr><td>23053</td><td>Framework for AI systems using <strong>machine learning</strong>.</td></tr>
+        <tr><td>23894</td><td>AI <strong>risk management</strong> guidance (aligned to ISO 31000).</td></tr>
+        <tr><td>42005</td><td>AI system <strong>impact assessment</strong> guidance.</td></tr>
+        <tr><td>38507</td><td>Governance implications of AI for the <strong>governing body</strong> / board.</td></tr>
+        <tr><td>24028</td><td>Overview of <strong>trustworthiness</strong> in AI (Technical Report).</td></tr>
+      </tbody>
+    </table>
+    <p>For context, ISO/IEC 42001 is also frequently mapped to the <strong>NIST AI Risk Management Framework</strong> and the <strong>EU AI Act</strong> — complementary, not equivalent. The standard gives the <em>management system</em>; the regulation gives the <em>legal obligations</em>.</p>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.7</span> Key AI Roles &amp; Stakeholders</h3>
+    <p>ISO/IEC 22989 defines the parties in the AI ecosystem. Expect a matching question.</p>
+    <div class="defgrid">
+      <div class="defcard"><div class="dt">AI provider</div><div class="dd">Provides products or services that use AI (includes AI platform &amp; AI product/service providers).</div></div>
+      <div class="defcard"><div class="dt">AI producer</div><div class="dd">Designs, develops, tests and deploys AI systems (the developer/operator role).</div></div>
+      <div class="defcard"><div class="dt">AI customer</div><div class="dd">Uses an AI product or service — includes the AI user.</div></div>
+      <div class="defcard"><div class="dt">AI partner</div><div class="dd">Supports the AI ecosystem, e.g. data providers, system integrators, evaluators.</div></div>
+      <div class="defcard"><div class="dt">AI subject</div><div class="dd">Individual or group subject to, or affected by, the AI system's outputs.</div></div>
+      <div class="defcard"><div class="dt">Relevant authority</div><div class="dd">Body with regulatory or oversight power over the AI system.</div></div>
+    </div>
+    <div class="callout">
+      <div class="ctitle">● Why roles matter for implementation</div>
+      <p>An organisation can hold <strong>several roles at once</strong> (e.g. both producer and customer). Its roles shape its AIMS scope, its obligations, and which Annex A controls apply — so role identification is an early implementation step, not just trivia.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">1.8</span> The Certification Ecosystem</h3>
+    <p>Keep two certification tracks distinct:</p>
+    <ul>
+      <li><strong>Organisational certification</strong> — a company's AIMS is certified against ISO/IEC 42001 by an accredited <span class="term">certification body</span> operating under <span class="clause">ISO/IEC 17021-1</span>. Accreditation bodies oversee the certification bodies.</li>
+      <li><strong>Personnel certification</strong> — individuals (you) earn credentials such as Lead Implementer or Lead Auditor from a personnel certification body operating under <span class="clause">ISO/IEC 17024</span>.</li>
+    </ul>
+    <p>As Lead Implementer, your job ends at preparing the organisation <em>for</em> the audit — the independent certification body conducts it (covered in Module 11).</p>
+
+    <hr class="divider">
+
+    <div class="callout">
+      <div class="ctitle">● Module 1 — key takeaways</div>
+      <p>AI is engineered and goal-directed; its data-dependency and opacity create novel risk → trustworthy-AI characteristics answer those risks → management systems organise the response through the Harmonized Structure (Clauses 4–10) and PDCA → ISO/IEC 42001:2023 is the certifiable AIMS standard (Clauses + Annexes A–D), supported by the SC 42 family, with its signature requirement being the AI system impact assessment.</p>
+    </div>
+
+    <div class="quiz">
+      <h3>Quick self-check</h3>
+
+      <div class="q">
+        <div class="qq">1. Which ISO standard provides the core AI <em>terminology</em> used by ISO/IEC 42001?</div>
+        <ul><li>ISO/IEC 23894</li><li>ISO/IEC 22989</li><li>ISO/IEC 38507</li><li>ISO/IEC 42005</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">B — ISO/IEC 22989.</span> It defines AI concepts and terminology. 23894 is risk management, 38507 is board-level governance, 42005 is impact assessment.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">2. In the Harmonized Structure, which clause covers risk assessment and the AI system impact assessment?</div>
+        <ul><li>Clause 4</li><li>Clause 5</li><li>Clause 6</li><li>Clause 8</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">C — Clause 6 (Planning).</span> Operation (Clause 8) is where the planned processes are carried out, but the planning of risk and impact assessment lives in Clause 6.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">3. A model that produces discriminatory outcomes because of skewed training data is primarily an example of which risk?</div>
+        <ul><li>Adversarial attack</li><li>Bias and unfairness</li><li>Model drift</li><li>Prompt injection</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">B — Bias and unfairness.</span> It stems from the data dependency property. Drift is performance decay over time; adversarial attacks and prompt injection are deliberate security threats.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">4. Which annex of ISO/IEC 42001 contains the reference set of AI controls?</div>
+        <ul><li>Annex A</li><li>Annex B</li><li>Annex C</li><li>Annex D</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">A — Annex A.</span> Annex B gives implementation guidance for those controls, Annex C lists objectives and risk sources, Annex D covers cross-domain use.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">5. Under which standard do <em>certification bodies</em> certify an organisation's AIMS?</div>
+        <ul><li>ISO/IEC 17024</li><li>ISO/IEC 17021-1</li><li>ISO 19011</li><li>ISO 31000</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">B — ISO/IEC 17021-1.</span> 17024 governs personnel (individual) certification, ISO 19011 guides auditing of management systems, ISO 31000 is risk management.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== MODULES 2–12 (OUTLINE) ===================== -->
+
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 02 · Clauses 1–3 &amp; the standard's anatomy</div>
+    <h2>ISO/IEC 42001 &amp; the AI Standards Ecosystem</h2>
+    <p class="lede">Module 1 gave you the concepts; this module is a close reading of the document itself. You'll learn how the standard is built — what's a requirement, what's guidance — and the single most examined relationship in the whole standard: how the Clause 4–10 requirements connect to the Annex A controls through the Statement of Applicability.</p>
+
+    <div class="callout exam">
+      <div class="ctitle">◆ How this module is examined</div>
+      <p>Expect questions on <span class="term">which annex is normative vs informative</span>, the <span class="term">number and grouping of Annex A controls</span>, and the <span class="term">SoA / Clause 6.1.3 link</span>. The classic trap is treating Annex A as a mandatory checklist — it isn't. Get the requirements-vs-guidance distinction right and you'll catch most distractors automatically.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.1</span> Purpose, Scope &amp; Field of Application</h3>
+    <p>ISO/IEC 42001 specifies the requirements for <strong>establishing, implementing, maintaining and continually improving</strong> an AI management system within an organisation. <span class="clause">Clause 1 (Scope)</span> sets the boundaries of the document — it is framing, not an auditable requirement.</p>
+    <h4>Who it applies to</h4>
+    <ul>
+      <li><strong>Any organisation</strong> — regardless of size, type or sector — that <em>provides or uses</em> products or services using AI systems.</li>
+      <li>It is <strong>role-agnostic</strong>: it applies whether you develop AI, supply it, or simply use it (recall the 22989 roles from Module 1).</li>
+      <li>Requirements are <strong>generic and intended to be applicable to all organisations</strong>; the AIMS is then scoped and tailored to the organisation's context (Module 4).</li>
+    </ul>
+    <div class="callout">
+      <div class="ctitle">● Implementer takeaway</div>
+      <p>Because the standard is generic, two organisations can both be conformant with very different control sets — what matters is that controls are justified against <em>their</em> risk and context. "Applicability is risk-based" is a theme that runs through the whole standard.</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.2</span> Normative References &amp; Terms <span class="h3num">(Clauses 2–3)</span></h3>
+    <p><span class="clause">Clause 2 (Normative references)</span> points to the documents you cannot apply the standard without — principally <span class="term">ISO/IEC 22989</span> for AI terminology. <span class="clause">Clause 3 (Terms and definitions)</span> draws its vocabulary from 22989 (and 23053 for ML) so that "AI system", "model" and the stakeholder roles mean the same thing everywhere.</p>
+    <div class="defgrid">
+      <div class="defcard"><div class="dt">Normative reference</div><div class="dd">A document that is indispensable to applying the standard — its content is effectively part of the requirements.</div></div>
+      <div class="defcard"><div class="dt">AI management system</div><div class="dd">The interrelated elements to establish AI policy, objectives and processes for responsible AI (see Module 1).</div></div>
+      <div class="defcard"><div class="dt">Control</div><div class="dd">A measure that maintains and/or modifies risk. In 42001, drawn primarily from Annex A.</div></div>
+      <div class="defcard"><div class="dt">Statement of Applicability</div><div class="dd">Documented statement of which controls apply, why, and whether they are implemented.</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.3</span> The Anatomy: Requirements vs Guidance</h3>
+    <p>This is the structural fact the exam tests most reliably. The standard splits cleanly into the <strong>auditable requirements</strong> (the "shall" statements) and the <strong>supporting material</strong>.</p>
+    <table class="clausetable">
+      <thead><tr><th>Part</th><th>Status</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Clauses 1–3</td><td>Front matter</td><td>Scope, normative references, terms — not auditable requirements.</td></tr>
+        <tr><td>Clauses 4–10</td><td><strong>Normative</strong></td><td>The auditable management-system requirements (the "shall" clauses).</td></tr>
+        <tr><td>Annex A</td><td><strong>Normative</strong></td><td>Reference control objectives and controls — applicability set by the SoA.</td></tr>
+        <tr><td>Annex B</td><td>Informative</td><td>Implementation guidance for the Annex A controls.</td></tr>
+        <tr><td>Annex C</td><td>Informative</td><td>Potential AI-related organisational objectives and risk sources.</td></tr>
+        <tr><td>Annex D</td><td>Informative</td><td>Using the AIMS across domains and sectors / with other standards.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout pitfall">
+      <div class="ctitle">▲ Common trap — "normative" ≠ "mandatory in full"</div>
+      <p>Annex A is a <strong>normative annex</strong>, but that does <em>not</em> mean every control is mandatory. It is a <strong>reference set</strong> you select from based on risk; you justify inclusions <em>and</em> exclusions in the SoA. Distractors blur "normative" (part of the standard) with "every control is required" (false).</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.4</span> Annex A — Controls at a Glance</h3>
+    <p>Annex A contains <strong>38 controls organised into 9 control objectives, numbered A.2 to A.10</strong> (A.1 is the introductory clause of the annex). Each objective is a domain of AI-specific risk. Know the nine groups by name — matching questions are common.</p>
+    <table class="clausetable">
+      <thead><tr><th>Group</th><th>Control objective</th></tr></thead>
+      <tbody>
+        <tr><td>A.2</td><td>Policies related to AI</td></tr>
+        <tr><td>A.3</td><td>Internal organization (roles, responsibilities, reporting)</td></tr>
+        <tr><td>A.4</td><td>Resources for AI systems (data, tooling, compute, human)</td></tr>
+        <tr><td>A.5</td><td>Assessing impacts of AI systems</td></tr>
+        <tr><td>A.6</td><td>AI system life cycle</td></tr>
+        <tr><td>A.7</td><td>Data for AI systems</td></tr>
+        <tr><td>A.8</td><td>Information for interested parties of AI systems</td></tr>
+        <tr><td>A.9</td><td>Use of AI systems (responsible use)</td></tr>
+        <tr><td>A.10</td><td>Third-party and customer relationships</td></tr>
+      </tbody>
+    </table>
+    <div class="callout exam">
+      <div class="ctitle">◆ Memory aid</div>
+      <p>Read A.2–A.10 as a lifecycle story: you set <strong>policy</strong> (A.2), organise <strong>people</strong> (A.3) and <strong>resources</strong> (A.4), <strong>assess impact</strong> (A.5), manage the <strong>life cycle</strong> (A.6) and its <strong>data</strong> (A.7), <strong>inform</strong> stakeholders (A.8), govern <strong>use</strong> (A.9), and control <strong>third parties</strong> (A.10).</p>
+    </div>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.5</span> The SoA — Where Clauses Meet Controls</h3>
+    <p>The connection point between the requirements and Annex A is <span class="clause">Clause 6.1.3 (AI risk treatment)</span>. The flow:</p>
+    <div class="pdca">
+      <div class="p"><div class="pl">STEP 1</div><div class="pt">Assess risk</div><div class="pd">Identify and analyse AI risks (Clause 6.1.2).</div></div>
+      <div class="p"><div class="pl">STEP 2</div><div class="pt">Select controls</div><div class="pd">Choose controls from Annex A — or design others — to treat each risk (6.1.3).</div></div>
+      <div class="p"><div class="pl">STEP 3</div><div class="pt">Produce the SoA</div><div class="pd">Document which controls apply, the justification, and implementation status.</div></div>
+    </div>
+    <p>Crucially, Annex A is explicitly a set of <strong>reference</strong> controls — Clause 6.1.3 allows the organisation to <strong>design additional controls or draw them from elsewhere</strong> if the risk assessment demands it. Annex A is a starting point, not a ceiling.</p>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.6</span> Integration with ISO/IEC 27001 &amp; 9001</h3>
+    <p>Because all three share the Harmonized Structure (Module 1), an AIMS slots alongside an existing ISMS or QMS rather than duplicating it.</p>
+    <ul>
+      <li><strong>ISO/IEC 27001 (information security):</strong> closest cousin — also uses a normative Annex A (93 controls across 4 themes) plus an SoA. AI security risks (data poisoning, model theft) often sit at the 27001/42001 boundary.</li>
+      <li><strong>ISO 9001 (quality):</strong> shares context, leadership, planning and improvement clauses, so management review and audit programmes can be combined.</li>
+      <li><strong>Practical effect:</strong> shared policies, combined internal audits, and one integrated management review — a key efficiency argument when you make the business case (Module 3).</li>
+    </ul>
+
+    <hr class="divider">
+
+    <h3><span class="h3num">2.7</span> Relationship to the EU AI Act &amp; NIST AI RMF</h3>
+    <p>The exam wants you to know these are <strong>complementary, not equivalent</strong>:</p>
+    <div class="defgrid">
+      <div class="defcard"><div class="dt">ISO/IEC 42001</div><div class="dd">A certifiable <em>management system</em> — the "how" of organising responsible AI. Voluntary, auditable.</div></div>
+      <div class="defcard"><div class="dt">EU AI Act</div><div class="dd">Binding <em>law</em> — risk-tiered legal obligations. A conformant AIMS supports compliance but doesn't replace it.</div></div>
+      <div class="defcard"><div class="dt">NIST AI RMF</div><div class="dd">Voluntary <em>framework</em> (Govern–Map–Measure–Manage). Guidance, not certifiable; maps closely to 42001.</div></div>
+    </div>
+    <p>Mental model: 42001 gives the <strong>system</strong>, the EU AI Act gives the <strong>legal obligations</strong>, and the NIST AI RMF gives a complementary <strong>structured approach</strong>. Implementing 42001 helps demonstrate due diligence toward the others, but conformity is never the same as legal compliance.</p>
+
+    <hr class="divider">
+
+    <div class="callout">
+      <div class="ctitle">● Module 2 — key takeaways</div>
+      <p>Clause 1 scopes a generic, role-agnostic standard → Clauses 2–3 borrow 22989 terms → Clauses 4–10 and Annex A are normative, Annexes B–D informative → Annex A = 38 controls in 9 objectives (A.2–A.10), selected by risk via Clause 6.1.3 and recorded in the SoA → the AIMS integrates with 27001/9001 through the shared structure → and it complements, but never substitutes for, the EU AI Act and NIST AI RMF.</p>
+    </div>
+
+    <div class="quiz">
+      <h3>Quick self-check</h3>
+
+      <div class="q">
+        <div class="qq">1. Which parts of ISO/IEC 42001 are normative?</div>
+        <ul><li>Clauses 4–10 only</li><li>Clauses 4–10 and Annex A</li><li>Annexes A–D</li><li>The whole document</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">B — Clauses 4–10 and Annex A.</span> Annexes B, C and D are informative. Clauses 1–3 are front matter, not auditable requirements.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">2. How many controls and control objectives does Annex A contain?</div>
+        <ul><li>93 controls in 4 themes</li><li>42 controls in 10 groups</li><li>38 controls in 9 objectives</li><li>114 controls in 14 domains</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">C — 38 controls across 9 control objectives (A.2–A.10).</span> Option A is ISO/IEC 27001:2022 Annex A — a classic cross-standard distractor.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">3. Which clause connects the risk assessment to the selection of Annex A controls?</div>
+        <ul><li>Clause 4.3</li><li>Clause 5.2</li><li>Clause 6.1.3</li><li>Clause 8.1</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">C — Clause 6.1.3 (AI risk treatment).</span> This is where controls are selected from Annex A (or designed) and recorded in the Statement of Applicability.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">4. An organisation excludes several Annex A controls from its AIMS. Is this acceptable?</div>
+        <ul><li>No — all Annex A controls are mandatory</li><li>Yes — if exclusions are justified in the SoA against the risk assessment</li><li>Only if it also certifies to ISO 27001</li><li>Only for organisations under 50 staff</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">B.</span> Annex A is a reference set; applicability is risk-based. Both inclusions and exclusions must be justified in the SoA.</div>
+      </div>
+
+      <div class="q">
+        <div class="qq">5. What is the relationship between ISO/IEC 42001 and the EU AI Act?</div>
+        <ul><li>Identical — certifying to 42001 means legal compliance</li><li>Unrelated</li><li>Complementary — 42001 supports compliance but doesn't replace the law</li><li>42001 supersedes the EU AI Act</li></ul>
+        <button class="reveal" aria-expanded="false">Show answer</button>
+        <div class="answer"><span class="ak">C.</span> 42001 is a voluntary management-system standard; the EU AI Act is binding law. A conformant AIMS helps demonstrate due diligence but is not a substitute for legal compliance.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 03 · Implementation project setup</div>
+    <h2>Initiating the AIMS Implementation</h2>
+    <p class="lede">How to launch the implementation project: securing mandate, defining scope, choosing an approach, and building the project team — the PECB IMS2 "initiation" phase.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Obtain management mandate and define the business case for an AIMS.</li>
+      <li>Set preliminary scope and select an implementation approach.</li>
+      <li>Assemble the implementation team and governance structure.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Implementation methodologies (IMS2)</li>
+      <li>Gap analysis &amp; readiness assessment</li>
+      <li>Project charter &amp; business case</li>
+      <li>Preliminary scope definition</li>
+      <li>Roles: project sponsor, lead, team</li>
+      <li>Integration with existing systems</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 04 · Clause 4</div>
+    <h2>Context of the Organization</h2>
+    <p class="lede">Establishing the foundation of the AIMS: internal and external issues, interested parties and their requirements, the AIMS scope, and the management system itself.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Determine internal/external issues relevant to the AIMS.</li>
+      <li>Identify interested parties and their needs and expectations.</li>
+      <li>Define the AIMS scope and the organisation's AI roles.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 4.1 — issues</li>
+      <li>Clause 4.2 — interested parties</li>
+      <li>Clause 4.3 — determining scope</li>
+      <li>Clause 4.4 — the AIMS</li>
+      <li>Role determination (producer, provider…)</li>
+      <li>Scope statement drafting</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 05 · Clause 5</div>
+    <h2>Leadership &amp; AI Policy</h2>
+    <p class="lede">The role of top management: demonstrating commitment, establishing the AI policy, and assigning organisational roles, responsibilities and authorities for the AIMS.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Explain top management's leadership and commitment obligations.</li>
+      <li>Draft an AI policy aligned to organisational objectives.</li>
+      <li>Define roles, responsibilities and authorities.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 5.1 — leadership &amp; commitment</li>
+      <li>Clause 5.2 — AI policy</li>
+      <li>Clause 5.3 — roles &amp; authorities</li>
+      <li>Policy content &amp; communication</li>
+      <li>Governance bodies &amp; oversight</li>
+      <li>Link to ISO/IEC 38507</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-6" aria-labelledby="tab-6" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 06 · Clause 6 — the heart of the standard</div>
+    <h2>Planning: AI Risk &amp; AI System Impact Assessment</h2>
+    <p class="lede">The most heavily examined clause: actions to address risks and opportunities, the AI risk assessment and treatment process, the AI system impact assessment, and setting AIMS objectives.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Design an AI risk assessment and risk treatment process.</li>
+      <li>Conduct an AI system impact assessment (linking to ISO/IEC 42005).</li>
+      <li>Produce a Statement of Applicability against Annex A.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 6.1 — risks &amp; opportunities</li>
+      <li>AI risk assessment &amp; treatment</li>
+      <li>AI system impact assessment</li>
+      <li>Statement of Applicability (SoA)</li>
+      <li>Clause 6.2 — AIMS objectives</li>
+      <li>ISO/IEC 23894 &amp; 42005 linkage</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-7" aria-labelledby="tab-7" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 07 · Clause 7</div>
+    <h2>Support: Resources, Competence, Documentation</h2>
+    <p class="lede">Enabling the AIMS to function: resources, competence, awareness, communication, and the control of documented information.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Determine and provide resources for the AIMS.</li>
+      <li>Establish competence and awareness requirements.</li>
+      <li>Control documented information through its lifecycle.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 7.1 — resources</li>
+      <li>Clause 7.2 — competence</li>
+      <li>Clause 7.3 — awareness</li>
+      <li>Clause 7.4 — communication</li>
+      <li>Clause 7.5 — documented information</li>
+      <li>Document control practices</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-8" aria-labelledby="tab-8" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 08 · Clause 8 &amp; Annex A</div>
+    <h2>Operation &amp; Annex A Controls</h2>
+    <p class="lede">Putting the plan into action: operational planning and control, executing the risk and impact assessments, and implementing the Annex A controls across the AI lifecycle.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Operationalise AIMS processes and controls.</li>
+      <li>Implement Annex A controls and document their application.</li>
+      <li>Manage the AI system lifecycle responsibly.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 8.1 — operational control</li>
+      <li>Executing risk treatment</li>
+      <li>Annex A control objectives</li>
+      <li>Data management controls</li>
+      <li>AI lifecycle &amp; third-party controls</li>
+      <li>Annex B implementation guidance</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-9" aria-labelledby="tab-9" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 09 · Clause 9</div>
+    <h2>Performance Evaluation</h2>
+    <p class="lede">Checking the AIMS works: monitoring and measurement, the internal audit programme, and management review.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Define what to monitor and measure, and how.</li>
+      <li>Plan and run an internal audit programme.</li>
+      <li>Conduct management reviews with the right inputs and outputs.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 9.1 — monitoring &amp; measurement</li>
+      <li>Performance metrics for AI</li>
+      <li>Clause 9.2 — internal audit</li>
+      <li>Audit programme &amp; ISO 19011</li>
+      <li>Clause 9.3 — management review</li>
+      <li>Review inputs &amp; outputs</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-10" aria-labelledby="tab-10" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 10 · Clause 10</div>
+    <h2>Improvement</h2>
+    <p class="lede">Closing the loop: handling nonconformities, taking corrective action, and driving continual improvement of the AIMS.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Manage nonconformities and corrective actions.</li>
+      <li>Demonstrate continual improvement of the AIMS.</li>
+      <li>Use evaluation results to feed improvement.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Clause 10.1 — continual improvement</li>
+      <li>Clause 10.2 — nonconformity</li>
+      <li>Root cause analysis</li>
+      <li>Corrective action workflow</li>
+      <li>Effectiveness verification</li>
+      <li>Improvement evidence</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-11" aria-labelledby="tab-11" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 11 · Certification readiness</div>
+    <h2>Preparing for the Certification Audit</h2>
+    <p class="lede">Getting the organisation audit-ready: the certification process, Stage 1 and Stage 2 audits, handling findings, and the surveillance/recertification cycle.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Explain the certification process and audit stages.</li>
+      <li>Prepare evidence and address audit findings.</li>
+      <li>Plan for surveillance and recertification.</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Accredited certification process</li>
+      <li>Stage 1 (readiness) audit</li>
+      <li>Stage 2 (certification) audit</li>
+      <li>Major vs minor nonconformities</li>
+      <li>Surveillance &amp; recertification</li>
+      <li>Audit evidence preparation</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="panel-12" aria-labelledby="tab-12" tabindex="0" hidden>
+    <div class="panel-eyebrow">Module 12 · Revision</div>
+    <h2>Exam Strategy &amp; Final Review</h2>
+    <p class="lede">Consolidation: domain-weighted revision, exam technique for scenario questions, time management, and a full practice-question walkthrough.</p>
+    <div class="obj"><div class="ot">Learning objectives</div><ul>
+      <li>Prioritise revision against domain weightings.</li>
+      <li>Apply technique to scenario-based questions.</li>
+      <li>Manage exam time and open-book materials (if applicable).</li>
+    </ul></div>
+    <h4>Topics covered</h4>
+    <ul class="topiclist">
+      <li>Domain weighting recap</li>
+      <li>Clause-number memory aids</li>
+      <li>Scenario question technique</li>
+      <li>Common distractor patterns</li>
+      <li>Time &amp; nerve management</li>
+      <li>Full mock walkthrough</li>
+    </ul>
+    <div class="pending">📘 <strong>Outline only.</strong> Full lesson content coming. Module 1 is complete and exam-ready.</div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <span class="fl">hcxairesearch.org</span> · ISO/IEC 42001 Lead Implementer Exam Course · For study use. ISO/IEC 42001:2023 is a copyrighted standard; obtain the official text from ISO or a national standards body. This course is independent study material and is not affiliated with or endorsed by ISO, IEC, or any certification body.
+</footer>
+
+<script>
+(function(){
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activate(tab, setFocus){
+    tabs.forEach(t=>t.setAttribute('aria-selected', t===tab ? 'true':'false'));
+    panels.forEach(p=>{
+      const on = p.id === tab.getAttribute('aria-controls');
+      p.hidden = !on;
+    });
+    if(setFocus) tab.focus();
+    // bring content into view on small screens
+    if(window.innerWidth <= 880){
+      document.querySelector('.layout').scrollIntoView({block:'start'});
+    }
+  }
+
+  tabs.forEach((tab, i)=>{
+    tab.addEventListener('click', ()=>activate(tab,false));
+    tab.addEventListener('keydown', (e)=>{
+      let idx = null;
+      if(e.key==='ArrowDown'||e.key==='ArrowRight') idx = (i+1)%tabs.length;
+      else if(e.key==='ArrowUp'||e.key==='ArrowLeft') idx = (i-1+tabs.length)%tabs.length;
+      else if(e.key==='Home') idx = 0;
+      else if(e.key==='End') idx = tabs.length-1;
+      if(idx!==null){ e.preventDefault(); activate(tabs[idx], true); }
+    });
+  });
+
+  // quiz reveal
+  document.querySelectorAll('.reveal').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const ans = btn.nextElementSibling;
+      const open = ans.classList.toggle('show');
+      btn.setAttribute('aria-expanded', open ? 'true':'false');
+      btn.textContent = open ? 'Hide answer' : 'Show answer';
+    });
+  });
+})();
+</script>
+</body>
+</html>
